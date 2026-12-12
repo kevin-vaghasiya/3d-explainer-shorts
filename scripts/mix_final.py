@@ -136,7 +136,7 @@ def main():
     inputs = 2
     music_idx = None
     if a.music:
-        cmd += ["-stream_loop", "-1", "-i", a.music]
+        cmd += ["-i", a.music]
         music_idx, inputs = inputs, inputs + 1
 
     cues, missing = [], []
@@ -154,13 +154,13 @@ def main():
 
     # Both the ducking key and the first amix input must last as long as the picture.
     samples = round(duration * RATE)
-    stereo = f"aresample={RATE},aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS"
+    stereo = f"aresample={RATE},aformat=channel_layouts=stereo,asetpts=N/SR/TB"
     fit = f"apad=whole_len={samples},atrim=end_sample={samples}"
     fc = [f"[1:a]{stereo},{fit},asplit=2[vo][vokey]"]
     mix = ["[vo]"]
     if music_idx is not None:
         fade = min(samples, round(0.12 * RATE))
-        fc.append(f"[{music_idx}:a]{stereo},atrim=end_sample={samples},volume={a.music_db}dB,"
+        fc.append(f"[{music_idx}:a]{stereo},aloop=loop=-1:size={samples},atrim=end_sample={samples},volume={a.music_db}dB,"
                   f"afade=t=out:ss={samples - fade}:ns={fade}[mus]")
         fc.append("[mus][vokey]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck]")
         mix.append("[duck]")
@@ -170,8 +170,9 @@ def main():
         delay = round(start * RATE)
         fc.append(f"[{idx}:a]{stereo},volume={a.sfx_db}dB,adelay={delay}S:all=1[s{n}]")
         mix.append(f"[s{n}]")
+    # Reclock by sample after loudnorm so partial 100 ms blocks cannot shift the tail.
     fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
-              f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={RATE},{fit}[aout]")
+              f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={RATE},{fit},asetpts=N/SR/TB[aout]")
     fc.append("[0:v]setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=decrease:"
               "out_color_matrix=bt709,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p[vout]")
 
