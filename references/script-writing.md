@@ -1,6 +1,9 @@
 # Writing the script
 
-## Rules, and the reason for each
+## Defaults for a full Short
+
+For a user-specified duration, time the actual read. For a short proof, use a hook and the key reveal, then run `check_script.py --demo`. The [two-shot example](../assets/floating_house.md) fits this format. An X post can use the user's own copy and title preferences.
+
 - **75–110 words of narration** (about 30–40 s at 165 wpm). Short enough to loop, long enough for one real explanation.
 - **The hook is one short sentence (14 words or fewer) that states the surprise.** Viewers decide in about a second whether to swipe away.
   - Good: "Your fingers don't wrinkle because they soak up water."
@@ -36,7 +39,7 @@
   - `zoom_impact`: a hit or sudden fact
   - `shake`: impacts or explosions
   - `static`: a held moment
-- **Sound effects:** short lowercase names (`whoosh`, `impact`, `squelch`, `crack`, `water_drip`, `heartbeat`). The mix script looks for `sfx/<name>.wav|mp3`.
+- **Sound effects:** short lowercase names (`whoosh`, `impact`, `squelch`, `crack`, `water_drip`, `heartbeat`). Append `@0.35` to delay an effect by 350 ms from the cut. The mixer looks for the base name in the effects directory.
 
 ## Writing process
 1. Write the payoff line first. If you can't, the idea isn't ready.
@@ -46,7 +49,7 @@
 5. Run `python scripts/check_script.py`, fix, then read it aloud against a timer.
 
 ## Worked example
-See `assets/example_short.md` ("Why Your Fingers Wrinkle In Water 🤔", 90 words, 8 shots). It passes the checker.
+See [the example](../assets/example_short.md) ("Why Your Fingers Wrinkle In Water 🤔", 90 words, 8 shots). It passes the checker.
 
 ## Ideas list format
 When asked for ideas, give each as:
