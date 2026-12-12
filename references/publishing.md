@@ -1,6 +1,12 @@
 # Publishing, metrics and rules
 
-## QA checklist before upload
+## Delivery checks
+
+Run `verify_export.py` on the delivered master. Review the contact sheet and inspect motion on both sides of cuts. Check any dark frames it flags. A matching audio checksum confirms that the caption pass kept the mix. It cannot establish whether the narration matches the pictures.
+
+- [ ] Check that the voice and effects remain clear through the last frame. Confirm active words highlight in order and clear during pauses.
+- [ ] Check the grade and caption size on a small screen, including the brightest and darkest shots.
+- [ ] Keep a clean version for revisions. Identify the narrator and renderer accurately when sharing a production breakdown.
 - [ ] `check_script.py` passes. Facts are checked against the sources in the script.
 - [ ] Frame one shows the question. Watch it muted: is it still intriguing?
 - [ ] No black frames, flicker or popping at cuts. The voice is in sync.
@@ -12,7 +18,7 @@
 - [ ] Mark synthetic content if the platform asks, for example realistic AI-generated people or events. Check each platform's current rule.
 
 ## Posting
-- Post the same Short to YouTube Shorts, TikTok, Instagram Reels and Facebook. Top channels in this format are on all four.
+- Deliver a local file unless posting was requested and authorized. For X, review the portrait crop, the opening on mute and the user’s post copy together.
 - Keep a steady pace you can keep, such as one a day, then increase it.
 - **Title:** the script's TITLE. **Description:** short or empty, with sources optional. Hashtags are optional.
 - Keep a log (a spreadsheet) of every upload: date, title, TOPIC_TYPE, hook type, length, views at 48 h and 7 days.

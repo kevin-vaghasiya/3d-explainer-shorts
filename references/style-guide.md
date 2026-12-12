@@ -40,15 +40,16 @@ Score each idea yes or no. Make it only if it gets at least 3 of 4:
 - **Eerie fiction:** a strange situation with an unspoken rule.
 
 ## Visual language
-- **Clean, slightly toy-like 3D:** smooth clay-like skin, soft cinematic light, shallow depth of field, plain seamless backdrops. One subject in focus.
-- **See-through views:** x-ray, cutaway and cross-section show the hidden mechanism.
-- **Constant motion:** the camera is always moving, and something is always happening on screen. Push in on key words, add a zoom hit on impacts, and change the angle at every cut.
-- **Slightly stylized people:** realistic proportions with simplified faces. Keep expressions readable.
-- **Gore implied, not shown:** blur or cut away from graphic moments.
-- **Your own signature:** a recurring character, mascot or hidden easter egg that fans can hunt for. Don't reuse another channel's.
+
+- For realistic work, stage the action in a recognizable physical setting. Place a vivid accent against a quieter palette and differentiate metal, wood, glass, paint and water by how they catch light. For a deliberately simplified studio explanation, use the seamless backdrop instead.
+- Motivate movement with the reveal. Dive to the contact point, track the moving part, then give the viewer time to understand the result. Switch to a cross-section where the exterior hides the cause. See [Blender examples](blender-pipeline.md).
+- At phone size, check that the mechanism and the highlighted word are both readable. Reserve the lower caption band and avoid baking labels into textures.
+- Use original characters and props. Keep faces expressive and anatomy credible. Imply disturbing details when the mechanism can be explained without them.
 
 ## Sound
-One consistent narrator, calm and clear, slightly brisk and matter-of-fact. A quiet music bed matched to the mood. A sound effect on every on-screen action. Details are in `audio.md`.
 
-## Volume and consistency
-Big channels in this format post several Shorts a day, and a few breakouts carry each month. A new channel should aim for a pace it can keep, typically one a day, and reuse a scene kit (lighting, backdrop, characters) so each Short is mostly new animation, not new setup.
+Keep the narrator calm, clear and slightly brisk. Cue sound to motion, leave room for quiet and add music only when it helps the story. See [narration and captions](audio.md).
+
+## Consistency
+
+Reuse a tested rig or material library while creating new visual evidence for each story. Preserve an approved look, camera move or narrator when extending a demo.

@@ -31,7 +31,7 @@ CTA_FAIL = ["subscribe", "like and", "follow for", "comment below", "part 2", "l
 SMALL_WORDS = set()  # the format capitalises every word, so no exceptions
 
 
-def check(path: str, wpm: int) -> dict:
+def check(path: str, wpm: int, demo: bool = False) -> dict:
     s = load_script(path)
     results: list[tuple[str, str]] = []
 
@@ -83,14 +83,18 @@ def check(path: str, wpm: int) -> dict:
 
     words = word_count(s.narration)
     secs = words / wpm * 60
-    if 75 <= words <= 110:
+    if not words:
+        add("FAIL", "Add narration in VO lines.")
+    elif demo:
+        add("PASS", f"Demo narration is {words} words (~{secs:.1f} s at {wpm} wpm).")
+    elif 75 <= words <= 110:
         add("PASS", f"Narration is {words} words (~{secs:.0f} s at {wpm} wpm).")
     elif 60 <= words <= 130:
         add("WARN", f"Narration is {words} words (~{secs:.0f} s). Aim for 75-110 words, about 30-40 s.")
     else:
         add("FAIL", f"Narration is {words} words (~{secs:.0f} s). Rewrite to 75-110 words.")
 
-    if len(shots) < 5:
+    if not demo and len(shots) < 5:
         add("WARN", f"Only {len(shots)} shots. Plan a new picture every 2-4 seconds (roughly 8-14 shots).")
 
     first, last = shots[0], shots[-1]
@@ -137,9 +141,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("script")
     ap.add_argument("--wpm", type=int, default=165, help="narration speed for the duration estimate")
+    ap.add_argument("--demo", action="store_true", help="allow short demo lengths and shot counts")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    report = check(a.script, a.wpm)
+    report = check(a.script, a.wpm, a.demo)
     if a.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
