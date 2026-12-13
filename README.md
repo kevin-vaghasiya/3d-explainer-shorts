@@ -1,8 +1,18 @@
 # 3d-explainer-shorts
 
-A skill for producing original, vertical 3D explainers for X, Shorts, Reels and TikTok. It covers scripting, Blender camera work and cutaways, measured voice timing, sound design, mobile captions and export checks.
+Create vertical 3D explainers for YouTube Shorts, Reels, TikTok and X. This skill covers scripting, Blender animation, sound design, word-by-word captions and export checks.
 
-Choose **local Kokoro** for English narration without an API key, or **ElevenLabs** with your own account. The included floating-house example builds and animates a real two-shot Blender scene. For another subject the agent authors a matching scene builder. A text prompt alone does not generate finished geometry.
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/kevin-vaghasiya/3d-explainer-shorts@cc1a3d6a17a468f8d7f1842de0026cf8e6c0e7af/docs/demo/river-house.mp4">
+    <img src="docs/demo/river-house.webp" width="252" alt="A house rises with the floodwater. A cutaway reveals its hollow concrete foundation.">
+  </a><br>
+  <strong>How Can a House Float?</strong><br>
+  <a href="https://cdn.jsdelivr.net/gh/kevin-vaghasiya/3d-explainer-shorts@cc1a3d6a17a468f8d7f1842de0026cf8e6c0e7af/docs/demo/river-house.mp4">▶ Watch with sound (30 seconds)</a> · <a href="https://raw.githubusercontent.com/kevin-vaghasiya/3d-explainer-shorts/main/docs/demo/river-house.mp4">Download MP4 (1080p, 9.7 MB)</a>
+</p>
+
+The full demo uses custom Blender scenes. The [two-shot example below](#run-the-cutaway-demo) shows how to lift the house and reveal its foundation. For a new subject, the agent writes a Blender scene builder to match your script.
+
+Choose **local Kokoro** for English narration without an API key, or **ElevenLabs** with your own account.
 
 ## Install
 
