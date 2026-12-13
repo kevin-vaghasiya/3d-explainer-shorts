@@ -1,0 +1,2 @@
+# Keep the full video out of downloadable skill archives.
+/docs/demo/river-house.mp4 export-ignore
